@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>スライド基本構成レイアウト</title>
+    <style>
+      :root {
+        --ink: #1f2937;
+        --muted: #6b7280;
+        --line: #9ca3af;
+        --accent: #2563eb;
+        --bg: #eef0f3;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo",
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+        gap: 16px;
+      }
+      .caption {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* スライド本体（横長 16:9） */
+      .slide {
+        position: relative;
+        width: min(1120px, 100%);
+        aspect-ratio: 16 / 9;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+        padding: 3.2% 4% 2.6%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.6%;
+      }
+
+      /* 各構成要素の共通スタイル */
+      .zone {
+        position: relative;
+        border: 2px dashed var(--line);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 16px;
+      }
+      .badge {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        display: grid;
+        place-items: center;
+      }
+      .label {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .desc {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* ① メッセージ */
+      .message {
+        height: 15%;
+        font-size: 20px;
+      }
+      .message .desc {
+        font-size: 14px;
+      }
+
+      /* ② グラフ/チャート/表のタイトル */
+      .chart-title {
+        height: 8%;
+        font-size: 16px;
+      }
+
+      /* ③ グラフ/チャート/表（縦幅を最も大きく確保） */
+      .chart {
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        /* background: repeating-linear-gradient(
+          45deg,
+          #f8fafc,
+          #f8fafc 10px,
+          #f1f5f9 10px,
+          #f1f5f9 20px
+        ); */
+        font-size: 18px;
+      }
+      .chart .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      /* ④ 脚注・⑤ 出所 */
+      .footnote,
+      .source {
+        height: 6.5%;
+        font-size: 13px;
+      }
+
+      /* ⑤ 出所は右下のページ番号と重ならないよう右側に余白を確保 */
+      .source {
+        margin-right: 15%;
+      }
+
+      /* ⑥ ページ番号（スライド右下に固定） */
+      .page {
+        position: absolute;
+        right: 2%;
+        bottom: 2.6%;
+        width: 13%;
+        height: 6.5%;
+        padding: 0 8px;
+        gap: 8px;
+        justify-content: center;
+        font-size: 13px;
+      }
+      .page .badge {
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="caption">スライド資料の基本構成レイアウト（横長 16:9）</p>
+
+    <div class="slide">
+      <div class="zone message">
+        <span>①</span>
+        <span class="label">メッセージ</span>
+      </div>
+
+      <div class="zone chart-title">
+        <span>②</span>
+        <span class="label">グラフ/チャート/表のタイトル</span>
+      </div>
+
+      <div class="zone chart">
+        <div class="row">
+          <span>③</span>
+          <span class="label">グラフ/チャート/表</span>
+        </div>
+      </div>
+
+      <div class="zone footnote">
+        <span>④</span>
+        <span class="label">脚注</span>
+      </div>
+
+      <div class="zone source">
+        <span>⑤</span>
+        <span class="label">出所</span>
+      </div>
+
+      <div class="zone page">
+        <span>⑥</span>
+        <span class="label">ページ番号</span>
+      </div>
+    </div>
+  </body>
+</html>
