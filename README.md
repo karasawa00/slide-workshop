@@ -8,28 +8,34 @@ Claudeにスライド資料を作成してもらう際の、作成ルールと�
 ```
 slide-workshop/
 ├── README.md
-├── slide-rule.md
-├── slide-layout.html
-├── slide-layout.png
-├── prompt.md
+├── base/
+│   ├── rule/
+│   │   ├── slide-rule.md
+│   │   ├── slide-layout.html
+│   │   └── slide-layout.png
+│   └── template/
+│       └── prompt.md
 └── demo/
-    ├── prompt.md
-    ├── sample-data/
-    │   ├── customer-satisfaction.pdf
-    │   └── infra-cost.pdf
-    └── 新人プレゼン_山田太郎.pdf
+    ├── input/
+    │   ├── prompt.md
+    │   └── data/
+    │       ├── customer-satisfaction.pdf
+    │       └── infra-cost.pdf
+    └── output/
+        └── 新人プレゼン_山田太郎.pdf
 ```
 
-| ファイル                     | 内容                                                           |
-| ---------------------------- | -------------------------------------------------------------- |
-| `slide-rule.md`              | スライド作成ルール・構成要素・レイアウトの定義                 |
-| `slide-layout.html`          | 1枚のスライドにおける各構成要素の配置を示したHTML（横長 16:9） |
-| `slide-layout.png`           | `slide-layout.html` の画像版                                   |
-| `prompt.md`                  | Claudeにスライド作成を依頼する際のプロンプト雛形               |
-| `demo/`                      | デモ実演用の一式                                               |
-| `demo/prompt.md`             | `prompt.md` の記入例（デモで実際に使用したプロンプト）         |
-| `demo/sample-data/`          | デモ用のサンプルデータ（インフラコスト表・顧客評価資料）       |
-| `demo/新人プレゼン_山田太郎.pdf` | デモで最終的に出力されたプレゼン資料                           |
+| ファイル                                | 内容                                                           |
+| --------------------------------------- | -------------------------------------------------------------- |
+| `base/`                                 | スライド作成を依頼する際のベースとなる資料一式                 |
+| `base/rule/slide-rule.md`               | スライド作成ルール・構成要素・レイアウトの定義                 |
+| `base/rule/slide-layout.html`           | 1枚のスライドにおける各構成要素の配置を示したHTML（横長 16:9） |
+| `base/rule/slide-layout.png`            | `slide-layout.html` の画像版                                   |
+| `base/template/prompt.md`               | Claudeにスライド作成を依頼する際のプロンプト雛形               |
+| `demo/`                                 | デモ実演用の一式                                               |
+| `demo/input/prompt.md`                  | プロンプト雛形の記入例（デモで実際に使用したプロンプト）       |
+| `demo/input/data/`                      | デモ用のサンプルデータ（インフラコスト表・顧客評価資料）       |
+| `demo/output/新人プレゼン_山田太郎.pdf` | デモで最終的に出力されたプレゼン資料                           |
 
 ## スライドの構成要素
 
@@ -42,21 +48,21 @@ slide-workshop/
 |  ⑤   | 出所                         |
 |  ⑥   | ページ番号                   |
 
-詳細は [`slide-rule.md`](slide-rule.md) を参照してください。
+詳細は [`slide-rule.md`](base/rule/slide-rule.md) を参照してください。
 
 ## 使い方
 
-Claudeにスライド作成を依頼する際に `slide-rule.md` と `slide-layout.png` を渡し、これらに沿って作成するよう指示します。
+Claudeにスライド作成を依頼する際に [`slide-rule.md`](base/rule/slide-rule.md) と [`slide-layout.png`](base/rule/slide-layout.png) を渡し、これらに沿って作成するよう指示します。
 
 ### prompt.md の利用方法
 
-`prompt.md` は、依頼内容（目的・読み手・進め方など）を伝えるためのプロンプト雛形です。<br>
+[`prompt.md`](base/template/prompt.md) は、依頼内容（目的・読み手・進め方など）を伝えるためのプロンプト雛形です。<br>
 `slide-rule.md` が「作り方のルール」を定めるのに対し、`prompt.md` は「何のために、誰に、何を伝えるか」を補います。
 
-1. `prompt.md` の内容をコピーし、`【 】` で囲まれた箇所を用途に合わせて書き換える
+1. [`prompt.md`](base/template/prompt.md) の内容をコピーし、`【 】` で囲まれた箇所を用途に合わせて書き換える（記入例：[`demo/input/prompt.md`](demo/input/prompt.md)）
 2. Claudeに、書き換えた `prompt.md` の内容と、以下のファイルを渡す
-   - `slide-rule.md`
-   - `slide-layout.png`
+   - [`slide-rule.md`](base/rule/slide-rule.md)
+   - [`slide-layout.png`](base/rule/slide-layout.png)
    - 資料の元になるデータ・メモ（ある場合）
 3. Claudeが提示する構成案（各スライドのメッセージ一覧）を確認し、必要に応じて修正を依頼する
 4. 構成案の承認後に作成されたスライドと、ルール遵守の自己チェック結果を確認する
@@ -73,7 +79,7 @@ Claudeにスライド作成を依頼する際に `slide-rule.md` と `slide-layo
 | ページ数           | 作成するスライドの枚数         | 表紙を除いて5~6枚程度                                                                                              |
 | 出力形式           | ファイル形式、画面比率         | PowerPoint（.pptx）、16:9                                                                                          |
 | トーン             | 文体や印象                     | 簡潔で端的。ですます調。数字を根拠にする。インパクトのある黒背景かつ、ベース文字色は白、サブとして青を採用。       |
-| 素材               | 添付データ・メモの説明         | インフラコスト表（infra-cost.pdf）顧客評価資料（customer-satisfaction.pdf）                                       |
+| 素材               | 添付データ・メモの説明         | インフラコスト表（infra-cost.pdf）顧客評価資料（customer-satisfaction.pdf）                                        |
 
 #### ポイント
 
